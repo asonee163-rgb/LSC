@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lot Size Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#1e293b;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:none;
+}
+
+input{
+    background:#334155;
+    color:white;
+}
+
+button{
+    background:#3b82f6;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+.result{
+    font-size:20px;
+    text-align:center;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Lot Size Calculator</h1>
+
+<label>Account Risk ($)</label>
+<input id="risk" type="number">
+
+<label>Stop Loss (pips)</label>
+<input id="sl" type="number">
+
+<label>Pair Type</label>
+<select id="pair">
+<option value="10">Forex (EURUSD / GBPJPY)</option>
+<option value="10">Gold XAUUSD</option>
+<option value="1">NAS100 Index</option>
+</select>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calc(){
+
+let risk = parseFloat(document.getElementById("risk").value)
+let sl = parseFloat(document.getElementById("sl").value)
+let pipValue = parseFloat(document.getElementById("pair").value)
+
+let lot = risk / (sl * pipValue)
+
+document.getElementById("result").innerHTML =
+"Lot Size: <b>" + lot.toFixed(2) + "</b>"
+
+}
+
+</script>
+
+</body>
+</html>
